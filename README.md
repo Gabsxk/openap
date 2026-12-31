@@ -2,7 +2,7 @@
 
 ## Research fork · ground roll
 
-This fork adds a [Python and Julia runway model](GROUND_ROLL.md) to OpenAP 2.6.2. Existing airborne methods are unchanged. Use only for research.
+This fork adds a [Python and Julia runway model](GROUND_ROLL.md) to OpenAP 2.6.2. The [high-lift extension](HIGH_LIFT.md) provides incidence curves and a ground-effect sensitivity model. Existing airborne methods are unchanged. Use only for research.
 
 [![PyPI version](https://img.shields.io/pypi/v/openap.svg)](https://pypi.org/project/openap/)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/openap.svg)](https://pypi.org/project/openap/)

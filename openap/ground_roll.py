@@ -45,7 +45,7 @@ def ground_roll(*, mass, density, area, speed, headwind, thrust, inclination,
     return GroundState(airspeed, lift, drag, reaction, rolling, acceleration, support <= 0)
 
 
-def from_openap(drag, *, flap_deg, gear_down, **state):
+def from_openap(drag, *, flap_deg, gear_down, lift_state=None, **state):
     """Use a Drag object's wing polar and fixed YAML gear increment."""
     wing, polar = drag.aircraft["wing"], drag.polar
     if drag.aircraft["engine"]["mount"] != "wing" or not 0 <= flap_deg <= 90:
@@ -57,4 +57,10 @@ def from_openap(drag, *, flap_deg, gear_down, **state):
     cd0 = polar["clean"]["cd0"] + delta + (polar["gears"] if gear_down else 0)
     aspect = wing["span"]**2 / wing["area"]
     k = 1 / (1 / polar["clean"]["k"] + pi * aspect * 0.0026 * flap_deg)
+    if lift_state is not None:
+        from .high_lift import coefficients
+        if "cl" in state:
+            raise ValueError("Use either explicit CL or a lift curve")
+        curve, alpha, height = lift_state
+        state["cl"], k = coefficients(curve, alpha, k, height, wing["span"])
     return ground_roll(area=wing["area"], cd0=cd0, k=k, **state)
