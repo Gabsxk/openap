@@ -2,6 +2,8 @@
 
 ## [AeroRoll](AEROROLL.md) · experimental research fork
 
+[Nonideal Brayton cycle and installed thrust in Python and Julia](BRAYTON.md)
+
 This fork adds a [Python and Julia runway model](GROUND_ROLL.md) to OpenAP 2.6.2. The [high-lift extension](HIGH_LIFT.md) provides incidence curves and a ground-effect sensitivity model. Existing airborne methods are unchanged. Use only for research.
 
 [![PyPI version](https://img.shields.io/pypi/v/openap.svg)](https://pypi.org/project/openap/)

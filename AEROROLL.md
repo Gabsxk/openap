@@ -13,7 +13,7 @@ installed_thrust performs four-dimensional multilinear interpolation returning n
 1. Estimate configuration-specific incidence curves. [Current approximation](HIGH_LIFT.md) requires a matched angle reference.
 2. Test proximity corrections against independent wing height and loads.
 3. Populate the bounded installed-thrust interface with traceable data. No calibrated engine deck is included.
-4. Replace ideal component balances with efficiency maps, losses, shaft extraction, cooling and bleed.
+4. Use the [nonideal component model](BRAYTON.md) with measured efficiency maps when available. The current tests use synthetic losses, shaft loads and air splits.
 5. Solve pitch moment and gear reactions with documented geometry, inertia and controls.
 6. Identify parameters only in a designated development sample. Lock a separate DFDR validation sample before fitting.
 7. Compare fuel and useful work per fuel energy on matched feasible departures. Report uncertainty and non-dominated alternatives.
