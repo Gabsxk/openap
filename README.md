@@ -1,6 +1,6 @@
 # OpenAP: Open Aircraft Performance Model and Toolkit
 
-## Research fork · ground roll
+## [AeroRoll](AEROROLL.md) · experimental research fork
 
 This fork adds a [Python and Julia runway model](GROUND_ROLL.md) to OpenAP 2.6.2. The [high-lift extension](HIGH_LIFT.md) provides incidence curves and a ground-effect sensitivity model. Existing airborne methods are unchanged. Use only for research.
 
